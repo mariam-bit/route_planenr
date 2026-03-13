@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fsm_dayroute_form_inherit" model="ir.ui.view">
+        <field name="name">fsm.route.dayroute.form.inherit</field>
+        <field name="model">fsm.route.dayroute</field>
+        <field name="inherit_id" ref="fieldservice_route.fsm_route_dayroute_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//header" position="inside">
+                <button name="action_google_maps_route" string="Open in Google Maps" type="object" icon="fa-map-marker"/>
+            </xpath>
+
+            <xpath expr="//field[@name='order_ids']//field[@name='sequence']" position="after">
+                <field name="route_sequence" widget="handle"/>
+            </xpath>
+
+            <xpath expr="//sheet" position="inside">
+                <group string="Route Planning">
+                    <field name="user_id"/>
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="fsm_order_form_route_inherit" model="ir.ui.view">
+        <field name="name">fsm.order.form.route.inherit</field>
+        <field name="model">fsm.order</field>
+        <field name="inherit_id" ref="fieldservice.fsm_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group name="route_info" string="Route Information">
+                    <field name="route_sequence" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
